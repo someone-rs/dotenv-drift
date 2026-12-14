@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dotenv-drift"
+version = "1.0.0"
+description = "Catch drift between your .env and .env.example — missing keys, empty values, leftover placeholders, wrong types. Values are never printed. Stdlib-only."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "someone-rs" }]
+requires-python = ">=3.9"
+keywords = ["dotenv", "env", "configuration", "ci", "lint", "cli", "dev-tools"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Quality Assurance",
+    "Topic :: Utilities",
+]
+
+[project.urls]
+Homepage = "https://github.com/someone-rs/dotenv-drift"
+Repository = "https://github.com/someone-rs/dotenv-drift"
+Issues = "https://github.com/someone-rs/dotenv-drift/issues"
+
+[project.scripts]
+dotenv-drift = "dotenv_drift.cli:main"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
